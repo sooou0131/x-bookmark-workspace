@@ -1,0 +1,40 @@
+{
+  "name": "x-bookmark-workspace",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Organize X posts into folders and view them like mobile X (Violentmonkey userscript for Firefox and Chrome)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "lint:extension": "web-ext lint --source-dir dist",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "package": "npm run build && web-ext build --source-dir dist --artifacts-dir artifacts --overwrite-dest",
+    "test:userscript": "node tests/userscript.mjs",
+    "test:violentmonkey": "node tests/real-vm.mjs",
+    "test:first-folder": "node tests/first-folder.mjs",
+    "test:theme": "node tests/theme.mjs",
+    "test:toggle": "node tests/toggle.mjs",
+    "test:media": "node tests/media.mjs",
+    "test:media:violentmonkey": "node tests/media-violentmonkey.mjs",
+    "viewer": "node scripts/serve-viewer.mjs",
+    "test:viewer": "node tests/viewer.mjs",
+    "deploy:viewer": "npm run build && npx -y wrangler@4.40.0 deploy",
+    "test:sync": "node tests/sync.mjs",
+    "test:sync:violentmonkey": "node tests/sync-violentmonkey.mjs",
+    "test:chrome": "node tests/chrome-violentmonkey.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "fake-indexeddb": "^6.2.8",
+    "geckodriver": "^8.0.0",
+    "playwright": "^1.65.0",
+    "selenium-webdriver": "^4.51.0",
+    "web-ext": "^10.8.0"
+  },
+  "dependencies": {
+    "hls.js": "1.6.16",
+    "qrcode-generator": "2.0.4"
+  }
+}

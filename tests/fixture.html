@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f9fa;
+        color: #14202a;
+        font:
+          15px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 230px 600px 310px;
+        max-width: 1180px;
+        margin: auto;
+        gap: 0;
+      }
+      .left,
+      .right {
+        padding: 25px 30px;
+      }
+      .left strong {
+        font-size: 28px;
+      }
+      .left p {
+        font-size: 19px;
+        margin: 32px 0;
+      }
+      .center {
+        border-left: 1px solid #dde4e8;
+        border-right: 1px solid #dde4e8;
+        min-height: 100vh;
+        background: #fff;
+      }
+      .top {
+        height: 62px;
+        padding: 20px;
+        font-weight: 700;
+        border-bottom: 1px solid #dde4e8;
+      }
+      article {
+        padding: 18px;
+        border-bottom: 1px solid #dde4e8;
+        min-height: 200px;
+        cursor: pointer;
+      }
+      .user {
+        font-weight: 700;
+      }
+      .handle {
+        color: #758894;
+      }
+      .body {
+        line-height: 1.6;
+        margin: 16px 0 18px;
+      }
+      .photo {
+        display: block;
+        background: #d5e6ed;
+        height: 160px;
+        border-radius: 15px;
+      }
+      .photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        color: #8b9ba5;
+        margin-top: 16px;
+      }
+      .right div {
+        background: #edf2f4;
+        height: 200px;
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="left">
+        <strong>X</strong>
+        <p>ホーム</p>
+        <p>検索</p>
+        <p>ブックマーク</p>
+      </aside>
+      <main class="center">
+        <div class="top">ホーム</div>
+        <article data-testid="tweet">
+          <div data-testid="User-Name" class="user">
+            <span>青木 はるか</span> <span class="handle">@haruka</span>
+          </div>
+          <a href="https://x.com/haruka/status/10001"
+            ><time datetime="2026-11-10T10:00:00Z">11月10日</time></a
+          >
+          <div class="body" data-testid="tweetText">
+            静かな朝の光。あとで見返したい風景を、少しずつ集めています。
+          </div>
+          <a class="photo" data-testid="tweetPhoto" href="https://x.com/haruka/status/10001/photo/1">
+            <img alt="朝の風景" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" />
+          </a>
+          <div class="actions">
+            <span>返信</span><span>リポスト</span><span>いいね</span
+            ><span>共有</span>
+          </div>
+        </article>
+        <article data-testid="tweet">
+          <div data-testid="User-Name" class="user">
+            <span>Studio Field</span> <span class="handle">@studiofield</span>
+          </div>
+          <a href="https://x.com/studiofield/status/10002"
+            ><time datetime="2026-11-11T10:00:00Z">11月11日</time></a
+          >
+          <div class="body" data-testid="tweetText">
+            使うほど気持ちのよい道具には、見えないところにも丁寧な工夫があります。
+          </div>
+          <div class="actions">
+            <span>返信</span><span>リポスト</span><span>いいね</span
+            ><span>共有</span>
+          </div>
+        </article>
+      </main>
+      <aside class="right">
+        <div>検索</div>
+        <div>いまどうしてる？</div>
+      </aside>
+    </div>
+    <script>
+      window.fixtureClicks = 0;
+      window.fixturePhotoClicks = 0;
+      document.querySelector(".photo").addEventListener("click", (event) => {
+        event.preventDefault();
+        window.fixturePhotoClicks++;
+      });
+      document
+        .querySelectorAll("article")
+        .forEach((a) =>
+          a.addEventListener("click", () => window.fixtureClicks++),
+        );
+    </script>
+  </body>
+</html>

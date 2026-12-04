@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+.wrangler/
+# Build output (dist-userscript/ is committed: it is what users install)
+dist/
+dist-viewer/
+# Local-only development records
+artifacts/
+test-results/
+.audit/
+CODEX_HISTORY.md
+GEMINI.md
+design-qa.md
+tests/design-comparison.mjs

@@ -1,0 +1,17 @@
+// Viewer site (dist-viewer) + encrypted phone sync API (/api/sync/*).
+// Sync payloads are encrypted in the browser; the Worker stores ciphertext only.
+// Deploy: npm run deploy:viewer
+{
+  "name": "x-bookmark-viewer",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist-viewer",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "SYNC", "id": "06f85d34294f4c539fcdcbcfb2f787a5" }
+  ]
+}
